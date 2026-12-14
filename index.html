@@ -114,6 +114,21 @@
       line-height: 1.55;
     }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .button-soft {
+      color: var(--rose);
+      border: 1px solid #f3bdd2;
+      background: white;
+      box-shadow: none;
+    }
+
     .divider {
       color: var(--pink);
       letter-spacing: 0.42em;
@@ -193,6 +208,54 @@
       color: var(--rose);
     }
 
+    .memory-card {
+      width: 100%;
+      min-height: 108px;
+      color: var(--ink);
+      text-align: left;
+      border-radius: 18px;
+      padding: 14px 12px;
+      background: var(--blush);
+      box-shadow: 0 5px 14px rgba(185, 54, 112, 0.06);
+    }
+
+    .memory-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--rose);
+    }
+
+    .memory-card span {
+      display: none;
+      margin-top: 8px;
+      font-weight: normal;
+      line-height: 1.5;
+    }
+
+    .memory-card[aria-expanded="true"] span { display: block; }
+
+    .kiss-reveal {
+      display: none;
+      margin: 16px 0 0;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff0f6;
+      line-height: 1.65;
+      animation: heartPop 0.22s ease;
+    }
+
+    .kiss-reveal.visible { display: block; }
+
+    .miss-note {
+      min-height: 58px;
+      margin: 16px auto 0;
+      max-width: 460px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--blush);
+      line-height: 1.5;
+    }
+
     #musicList {
       display: flex;
       flex-wrap: wrap;
@@ -226,6 +289,7 @@
     }
 
     #quizResult,
+    #handResult,
     #gameScore,
     #unlockStatus {
       min-height: 24px;
@@ -271,6 +335,13 @@
       gap: 8px;
       max-width: 430px;
       margin: 15px auto 0;
+    }
+
+    .hand-button {
+      width: min(100%, 360px);
+      margin-top: 8px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     #unlockInput {
@@ -363,8 +434,13 @@
       <div class="divider">♥ ♥ ♥</div>
       <h1>Ayoo</h1>
       <p class="subtitle">
-        For <strong>Ayomilekan</strong>, the girl I call <strong>Babyy</strong> and <strong>Bebe</strong> 💗
+        For <strong>Ayomilekan</strong> — my <strong>Baby</strong>, from your <strong>Bebe</strong> 💗
       </p>
+      <div class="hero-actions">
+        <button id="startStory">Open our little story ↓</button>
+        <button class="button-soft" id="missBebe">I miss my Bebe 💌</button>
+      </div>
+      <p class="miss-note" id="missNote" aria-live="polite">Tap the button for a tiny note from your Bebe.</p>
       <div class="divider">♥ ♥ ♥</div>
     </section>
 
@@ -375,7 +451,7 @@
       </div>
       <h2>A little letter, just for you</h2>
       <div class="letter">
-        <p>Babyy,</p>
+        <p>Baby,</p>
         <p>
           Today, I found the courage to tell you how I feel. Your positive reply made
           that ordinary day feel like the beginning of something worth remembering.
@@ -391,7 +467,23 @@
           or a book that leaves you screaming. However it arrives, I want to make
           space for the funny, dramatic, caring, and beautifully honest parts of you.
         </p>
-        <p><strong>With a very full heart,</strong><br>Someone who likes you a lot 🌸</p>
+        <p>
+          And that Saturday? Our first kiss turned into one of my favorite memories.
+          I loved being close to you and feeling how natural it was to be together.
+        </p>
+        <p><strong>With a very full heart,</strong><br>Your Bebe 🌸</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">A Saturday to remember</p>
+      <h2>Our first kiss 💗</h2>
+      <p>Tap the little envelope when you’re ready for a memory.</p>
+      <button id="kissButton" aria-expanded="false" aria-controls="kissReveal">Open this memory 💌</button>
+      <div class="kiss-reveal" id="kissReveal" aria-live="polite">
+        One Saturday, one first kiss, and a moment I keep smiling about.
+        I’m grateful for the closeness we share, and for how lovely it feels to be near you.
+        <br><strong>Yours, Bebe 🫶</strong>
       </div>
     </section>
 
@@ -409,11 +501,12 @@
     <section class="card">
       <p class="eyebrow">Our little universe</p>
       <h2>Made of these things</h2>
+      <p>Tap a card to open a tiny memory.</p>
       <div class="moments">
-        <div class="moment"><strong>Food debates</strong>Plantain and egg, suya, garri, and “who is hungry now?”</div>
-        <div class="moment"><strong>Soft chaos</strong>BRT plans, Lagos days, bad sleep, and waking up hungry.</div>
-        <div class="moment"><strong>Book world</strong>Fan-girling, reading slumps, and one more chapter.</div>
-        <div class="moment"><strong>Shared stories</strong>AOT spoilers, “my man”, and why Gabi is stressful.</div>
+        <button class="memory-card" aria-expanded="false"><strong>Food debates 🍳</strong>Plantain and egg, suya, garri...<span>And the important question: did you actually eat, Baby? Your Bebe is checking 😌</span></button>
+        <button class="memory-card" aria-expanded="false"><strong>Soft chaos 🚌</strong>BRT plans, Lagos days, waking up hungry.<span>Whatever Lagos is doing, I’m always here to listen to the full story — no summary needed.</span></button>
+        <button class="memory-card" aria-expanded="false"><strong>Book world 📚</strong>Fan-girling, reading slumps, one more chapter.<span>I love hearing you get excited about the stories you love. Tell me every detail, Baby.</span></button>
+        <button class="memory-card" aria-expanded="false"><strong>Shared stories 🎬</strong>AOT spoilers, “my man”, and Gabi debates.<span>Watching you react might be my favorite part. (I still reserve the right to defend Levi.)</span></button>
       </div>
     </section>
 
@@ -430,20 +523,28 @@
     </section>
 
     <section class="card">
-      <p class="eyebrow">A tiny Babyy quiz</p>
+      <p class="eyebrow">A tiny Baby quiz</p>
       <h2>Choose our perfect little night</h2>
       <div class="quiz-choices" id="quizChoices">
         <button class="choice" data-result="A warm plate, your favorite chapter, and absolutely no rush. That sounds perfect.">Plantain and egg + a book</button>
-        <button class="choice" data-result="Suya for you, a shared song, and my hand conveniently available whenever you want it.">Suya + a music night</button>
-        <button class="choice" data-result="A soft ride, no spoilers, and one peaceful Bebe moment.">BRT nap + a random story</button>
+        <button class="choice" data-result="Suya for you, a shared song, and your Bebe right beside you.">Suya + a music night</button>
+        <button class="choice" data-result="A soft ride, no spoilers, and one peaceful moment together.">BRT nap + a random story</button>
         <button class="choice" data-result="A dramatic movie, plenty of “my man” reactions, and snacks for both of us.">Anime or movie night</button>
       </div>
       <p id="quizResult"></p>
     </section>
 
     <section class="card">
+      <p class="eyebrow">A little hand-holding moment</p>
+      <h2>Hold my hand, Baby 🤝💗</h2>
+      <p>Press and hold for a few seconds — or tap if that’s easier.</p>
+      <button class="hand-button" id="handButton">Press and hold for a hug 🫶</button>
+      <p id="handResult" aria-live="polite">Your Bebe is right here.</p>
+    </section>
+
+    <section class="card">
       <p class="eyebrow">Mini-game</p>
-      <h2>Catch Babyy’s hearts</h2>
+      <h2>Catch Baby’s hearts</h2>
       <p>Tap the floating hearts before the 15 seconds are up.</p>
       <button id="startGame">Start the game</button>
       <p id="gameScore"></p>
@@ -453,7 +554,7 @@
     <section class="card">
       <p class="eyebrow">A secret for Ayoo</p>
       <h2>One last promise</h2>
-      <p>Type <strong>Babyy</strong> or <strong>Bebe</strong> to unlock it.</p>
+      <p>Type <strong>Baby</strong> or <strong>Bebe</strong> to unlock a note from your Bebe.</p>
       <div class="unlock-row">
         <input id="unlockInput" type="text" autocomplete="off" placeholder="Say it here..." aria-label="Secret word">
         <button id="unlockButton">Unlock 💌</button>
@@ -475,12 +576,75 @@
   </main>
 
   <script>
+    const missNotes = [
+      "Baby, your Bebe is sending you the softest hug right now 🫂",
+      "I hope you know you make ordinary days feel a little brighter 💗",
+      "If I were there, I’d save you a hand to hold and a story to tell 🌷",
+      "Your Bebe misses your voice, your laugh, and all your little updates 💌"
+    ];
+    let lastMissNote = -1;
+
+    document.getElementById("startStory").addEventListener("click", () => {
+      document.getElementById("letter").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("missBebe").addEventListener("click", () => {
+      let nextIndex = Math.floor(Math.random() * missNotes.length);
+      if (missNotes.length > 1 && nextIndex === lastMissNote) {
+        nextIndex = (nextIndex + 1) % missNotes.length;
+      }
+      lastMissNote = nextIndex;
+      document.getElementById("missNote").textContent = missNotes[nextIndex];
+    });
+
+    document.querySelectorAll(".memory-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const isOpen = card.getAttribute("aria-expanded") === "true";
+        card.setAttribute("aria-expanded", String(!isOpen));
+      });
+    });
+
+    const kissButton = document.getElementById("kissButton");
+    const kissReveal = document.getElementById("kissReveal");
+    kissButton.addEventListener("click", () => {
+      const isOpen = kissButton.getAttribute("aria-expanded") === "true";
+      kissButton.setAttribute("aria-expanded", String(!isOpen));
+      kissReveal.classList.toggle("visible", !isOpen);
+      kissButton.textContent = isOpen ? "Open this memory 💌" : "Keep this memory close 💗";
+    });
+
     document.querySelectorAll(".choice").forEach((choice) => {
       choice.addEventListener("click", () => {
         document.querySelectorAll(".choice").forEach((item) => item.classList.remove("selected"));
         choice.classList.add("selected");
         document.getElementById("quizResult").textContent = choice.dataset.result;
       });
+    });
+
+    const handButton = document.getElementById("handButton");
+    const handResult = document.getElementById("handResult");
+    let hugTimer;
+    let hugCompleted = false;
+
+    handButton.addEventListener("pointerdown", () => {
+      hugCompleted = false;
+      handResult.textContent = "Holding on... 💗";
+      hugTimer = setTimeout(() => {
+        hugCompleted = true;
+        handResult.textContent = "A long, warm hug from your Bebe. I’m right here, Baby 🫂";
+      }, 1100);
+    });
+
+    function finishHandPress() {
+      clearTimeout(hugTimer);
+      if (!hugCompleted) handResult.textContent = "A little squeeze from your Bebe 💗";
+    }
+
+    handButton.addEventListener("pointerup", finishHandPress);
+    handButton.addEventListener("pointercancel", finishHandPress);
+    handButton.addEventListener("pointerleave", finishHandPress);
+    handButton.addEventListener("click", (event) => {
+      if (event.detail === 0) handResult.textContent = "A little squeeze from your Bebe 💗";
     });
 
     const game = document.getElementById("game");
@@ -521,7 +685,7 @@
       score = 0;
       playing = true;
       game.innerHTML = "";
-      gameScore.textContent = "Go, Babyy! 15 seconds!";
+      gameScore.textContent = "Go, Baby! 15 seconds!";
       startGame.disabled = true;
       startGame.textContent = "Game in progress";
       makeHeart();
@@ -560,13 +724,13 @@
 
     function unlockSurprise() {
       const answer = unlockInput.value.trim().toLowerCase();
-      if (answer === "babyy" || answer === "bebe") {
+      if (answer === "baby" || answer === "bebe") {
         document.getElementById("surprise").style.display = "block";
         unlockStatus.textContent = "Unlocked for Ayoo 💗";
         document.getElementById("unlockButton").textContent = "For Ayoo, always";
         unlockInput.disabled = true;
       } else {
-        unlockStatus.textContent = "Almost — try the nickname she knows best.";
+        unlockStatus.textContent = "Almost — try Baby or Bebe.";
         unlockInput.select();
       }
     }
